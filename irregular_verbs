@@ -1,0 +1,245 @@
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const IrregularVerbsApp());
+}
+class IrregularVerbsApp extends StatelessWidget {
+  const IrregularVerbsApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Irregular Verbs Study',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
+      ),
+      home: const VerbsPage(),
+    );
+  }
+}
+class VerbsPage extends StatefulWidget {
+  const VerbsPage({super.key});
+  @override
+  State<VerbsPage> createState() => _VerbsPageState();
+}
+class _VerbsPageState extends State<VerbsPage> {
+  int _index = 0;
+  bool _showDetails = false;
+  final List<Map<String, String>> _verbs = [
+    {"base": "arise", "past": "arose", "participle": "arisen", "meaning": "erguer / levantar"},
+    {"base": "awake", "past": "awoke", "participle": "awoken", "meaning": "acordar / despertar"},
+    {"base": "be", "past": "was / were", "participle": "been", "meaning": "ser / estar"},
+    {"base": "bear", "past": "bore", "participle": "borne", "meaning": "suportar / aguentar"},
+    {"base": "beat", "past": "beat", "participle": "beaten", "meaning": "surrar / derrotar"},
+    {"base": "become", "past": "became", "participle": "become", "meaning": "tornar-se"},
+    {"base": "begin", "past": "began", "participle": "begun", "meaning": "começar"},
+    {"base": "bend", "past": "bent", "participle": "bent", "meaning": "curvar / entortar / franzir / dirigir / desistir"},
+    {"base": "bet", "past": "bet", "participle": "bet", "meaning": "apostar"},
+    {"base": "bid", "past": "bade", "participle": "bidden", "meaning": "oferecer / convidar / ordenar / desejar / leiloar"},
+    {"base": "bind", "past": "bound", "participle": "bound", "meaning": "atar / amarrar / obrigar"},
+    {"base": "bite", "past": "bit", "participle": "bitten", "meaning": "morder / engolir a isca"},
+    {"base": "bleed", "past": "bled", "participle": "bled", "meaning": "sangrar / perder sangue"},
+    {"base": "blow", "past": "blew", "participle": "blown", "meaning": "soprar / assobiar / fazer soar"},
+    {"base": "break", "past": "broke", "participle": "broken", "meaning": "quebrar / romper / violar"},
+    {"base": "breed", "past": "bred", "participle": "bred", "meaning": "procriar / gerar / fazer / educar / ensinar"},
+    {"base": "bring", "past": "brought", "participle": "brought", "meaning": "trazer / servir / induzir"},
+    {"base": "build", "past": "built", "participle": "built", "meaning": "construir / edificar"},
+    {"base": "burn", "past": "burnt", "participle": "burnt", "meaning": "queimar"},
+    {"base": "burst", "past": "burst", "participle": "burst", "meaning": "explodir / arrebentar / exclamar"},
+    {"base": "buy", "past": "bought", "participle": "bought", "meaning": "comprar"},
+    {"base": "cast", "past": "cast", "participle": "cast", "meaning": "arremessar / jogar"},
+    {"base": "catch", "past": "caught", "participle": "caught", "meaning": "pegar / capturar"},
+    {"base": "choose", "past": "chose", "participle": "chosen", "meaning": "escolher / selecionar"},
+    {"base": "cling", "past": "clung", "participle": "clung", "meaning": "pegar-se / unir-se / aderir"},
+    {"base": "clothe", "past": "clothed", "participle": "clothed", "meaning": "vestir / cobrir"},
+    {"base": "come", "past": "came", "participle": "come", "meaning": "vir / chegar"},
+    {"base": "cost", "past": "cost", "participle": "cost", "meaning": "custar"},
+    {"base": "creep", "past": "crept", "participle": "crept", "meaning": "engatinhar / arrastar-se no chão"},
+    {"base": "crow", "past": "crew", "participle": "crowed", "meaning": "cacarejar"},
+    {"base": "cut", "past": "cut", "participle": "cut", "meaning": "cortar / recortar / partir"},
+    {"base": "deal", "past": "dealt", "participle": "dealt", "meaning": "repartir / dividir / negociar"},
+    {"base": "dig", "past": "dug", "participle": "dug", "meaning": "cavar / escavar"},
+    {"base": "do", "past": "did", "participle": "done", "meaning": "fazer"},
+    {"base": "draw", "past": "drew", "participle": "drawn", "meaning": "desenhar"},
+    {"base": "drink", "past": "drank", "participle": "drunk", "meaning": "beber"},
+    {"base": "drive", "past": "drove", "participle": "driven", "meaning": "dirigir / guiar"},
+    {"base": "dwell", "past": "dwelt", "participle": "dwelt", "meaning": "residir"},
+    {"base": "eat", "past": "ate", "participle": "eaten", "meaning": "comer"},
+    {"base": "fall", "past": "fell", "participle": "fallen", "meaning": "cair"},
+    {"base": "feed", "past": "fed", "participle": "fed", "meaning": "alimentar"},
+    {"base": "feel", "past": "felt", "participle": "felt", "meaning": "sentir / notar"},
+    {"base": "fight", "past": "fought", "participle": "fought", "meaning": "lutar / brigar"},
+    {"base": "find", "past": "found", "participle": "found", "meaning": "encontrar / achar"},
+    {"base": "flee", "past": "fled", "participle": "fled", "meaning": "fugir / escapar / evitar"},
+    {"base": "fling", "past": "flung", "participle": "flung", "meaning": "lançar / arremessar"},
+    {"base": "fly", "past": "flew", "participle": "flown", "meaning": "voar"},
+    {"base": "forbid", "past": "forbade", "participle": "forbidden", "meaning": "proibir"},
+    {"base": "forget", "past": "forgot", "participle": "forgotten", "meaning": "esquecer"},
+    {"base": "forgive", "past": "forgave", "participle": "forgiven", "meaning": "perdoar"},
+    {"base": "forsake", "past": "forsook", "participle": "forsaken", "meaning": "abandonar / desertar"},
+    {"base": "freeze", "past": "froze", "participle": "frozen", "meaning": "congelar"},
+    {"base": "get", "past": "got", "participle": "got", "meaning": "obter / conseguir"},
+    {"base": "give", "past": "gave", "participle": "given", "meaning": "dar"},
+    {"base": "go", "past": "went", "participle": "gone", "meaning": "ir"},
+    {"base": "grow", "past": "grew", "participle": "grown", "meaning": "crescer / florescer / germinar"},
+    {"base": "hang", "past": "hung", "participle": "hung", "meaning": "pendurar / suspender"},
+    {"base": "have", "past": "had", "participle": "had", "meaning": "ter / possuir"},
+    {"base": "hear", "past": "heard", "participle": "heard", "meaning": "ouvir / escutar"},
+    {"base": "heave", "past": "hove", "participle": "hove", "meaning": "puxar"},
+    {"base": "hew", "past": "hewed", "participle": "hewn", "meaning": "reduzir / talhar"},
+    {"base": "hide", "past": "hid", "participle": "hidden", "meaning": "esconder / ocultar"},
+    {"base": "hit", "past": "hit", "participle": "hit", "meaning": "bater / chocar-se"},
+    {"base": "hold", "past": "held", "participle": "held", "meaning": "segurar / agarrar"},
+    {"base": "hurt", "past": "hurt", "participle": "hurt", "meaning": "ferir / machucar"},
+    {"base": "keep", "past": "kept", "participle": "kept", "meaning": "manter / preservar"},
+    {"base": "kept", "past": "kept", "participle": "kept", "meaning": "manter"},
+    {"base": "kneel" , "past": "knelt", "participle": "knelt", "meaning": "ajoelhar-se"},
+    {"base": "knit", "past": "knit", "participle": "knit", "meaning": "tricotar"},
+    {"base": "know", "past": "knew", "participle": "known", "meaning": "saber / conhecer"},
+    {"base": "lay", "past": "laid", "participle": "laid", "meaning": "deitar / colocar / derrubar"},
+    {"base": "lead", "past": "led", "participle": "led", "meaning": "conduir / liderar / dirigir"},
+    {"base": "leap", "past": "leapt", "participle": "leapt", "meaning": "saltar / pular / transportar"},
+    {"base": "learn", "past": "learnt", "participle": "learnt", "meaning": "aprender"},
+    {"base": "leave", "past": "left", "participle": "left", "meaning": "partir / deixar / sair"},
+    {"base": "lend", "past": "lent", "participle": "lent", "meaning": "emprestar"},
+    {"base": "let", "past": "let", "participle": "let", "meaning": "permitir / deixar"},
+    {"base": "lie", "past": "lay", "participle": "lain", "meaning": "deitar / jazer"},
+    {"base": "light", "past": "lit", "participle": "lit", "meaning": "acender / iluminar"},
+    {"base": "lose", "past": "lost", "participle": "lost", "meaning": "perder"},
+    {"base": "make", "past": "made", "participle": "made", "meaning": "fazer / criar / elaborar"},
+    {"base": "mean", "past": "meant", "participle": "meant", "meaning": "significar"},
+    {"base": "meet", "past": "met", "participle": "met", "meaning": "encontrar / reunir"},
+    {"base": "partake", "past": "partook", "participle": "partaken", "meaning": "participar"},
+    {"base": "pay", "past": "paid", "participle": "paid", "meaning": "pagar"},
+    {"base": "put", "past": "put", "participle": "put", "meaning": "pôr / colocar"},
+    {"base": "quit", "past": "quit", "participle": "quit", "meaning": "desistir / abandonar"},
+    {"base": "read", "past": "read", "participle": "read", "meaning": "ler"},
+    {"base": "ride", "past": "rode", "participle": "ridden", "meaning": "cavalgar / andar de bicicleta"},
+    {"base": "ring", "past": "rang", "participle": "rung", "meaning": "tocar campainha / soar telefone"},
+    {"base": "rise", "past": "rose", "participle": "risen", "meaning": "erguer / levantar"},
+    {"base": "run", "past": "ran", "participle": "run", "meaning": "correr / apressar"},
+    {"base": "saw", "past": "sawed", "participle": "sawn", "meaning": "serrar"},
+    {"base": "say", "past": "said", "participle": "said", "meaning": "dizer / afirmar / declarar"},
+    {"base": "see", "past": "saw", "participle": "seen", "meaning": "ver / perceber"},
+    {"base": "seek", "past": "sought", "participle": "sought", "meaning": "procurar / pedir / almejar"},
+    {"base": "sell", "past": "sold", "participle": "sold", "meaning": "vender"},
+    {"base": "send", "past": "sent", "participle": "sent", "meaning": "enviar / mandar"},
+    {"base": "set", "past": "set", "participle": "set", "meaning": "dispor / ajustar"},
+    {"base": "sew", "past": "sewed", "participle": "sewn", "meaning": "costurar / coser"},
+    {"base": "shake", "past": "shook", "participle": "shaken", "meaning": "sacudir / agitar / apertar a mão"},
+    {"base": "shed", "past": "shed", "participle": "shed", "meaning": "derramar / vazar"},
+    {"base": "shine", "past": "shone", "participle": "shone", "meaning": "brilhar"},
+    {"base": "shoot", "past": "shot", "participle": "shot", "meaning": "atirar"},
+    {"base": "show", "past": "showed", "participle": "shown", "meaning": "mostrar / apresentar"},
+    {"base": "shred", "past": "shred", "participle": "shred", "meaning": "picar / retalhar / rasgar"},
+    {"base": "shrink", "past": "shrank", "participle": "shrunk", "meaning": "contrair / recuar / encolher"},
+    {"base": "shut", "past": "shut", "participle": "shut", "meaning": "fechar / cerrar / tampar"},
+    {"base": "sing", "past": "sang", "participle": "sung", "meaning": "cantar"},
+    {"base": "sink", "past": "sank", "participle": "sunk", "meaning": "afundar"},
+    {"base": "sit", "past": "sat", "participle": "sat", "meaning": "sentar"},
+    {"base": "slay", "past": "slew", "participle": "slain", "meaning": "matar / destruir"},
+    {"base": "sleep", "past": "slept", "participle": "slept", "meaning": "dormir"},
+    {"base": "slide", "past": "slid", "participle": "slid", "meaning": "deslizar / escorregar"},
+    {"base": "sling", "past": "slung", "participle": "slung", "meaning": "atirar / arremessar"},
+    {"base": "smell", "past": "smelt", "participle": "smelt", "meaning": "cheirar"},
+    {"base": "smite", "past": "smote", "participle": "smitten", "meaning": "bater / espancar"},
+    {"base": "sow", "past": "sowed", "participle": "sown", "meaning": "semear"},
+    {"base": "speak", "past": "spoke", "participle": "spoken", "meaning": "falar"},
+    {"base": "spell", "past": "spelt", "participle": "spelt", "meaning": "soletrar"},
+    {"base": "spend", "past": "spent", "participle": "spent", "meaning": "gastar"},
+    {"base": "spill", "past": "spilt", "participle": "spilt", "meaning": "derramar"},
+    {"base": "spin", "past": "spun", "participle": "spun", "meaning": "girar"},
+    {"base": "spit", "past": "spat", "participle": "spit", "meaning": "cuspir"},
+    {"base": "spoil", "past": "spoilt", "participle": "spoilt", "meaning": "estragar / destruir"},
+    {"base": "spread", "past": "spread", "participle": "spread", "meaning": "espalhar / estender"},
+    {"base": "spring", "past": "sprang", "participle": "sprung", "meaning": "saltar / lançar / lebertar"},
+    {"base": "stand", "past": "stood", "participle": "stood", "meaning": "ficar de pé"},
+    {"base": "steal", "past": "stole", "participle": "stolen", "meaning": "roubar"},
+    {"base": "stick", "past": "stuck", "participle": "stuck", "meaning": "fincar / cravar"},
+    {"base": "sting", "past": "stung", "participle": "stung", "meaning": "picar / ferroar"},
+    {"base": "stink", "past": "stank", "participle": "stunk", "meaning": "feder / enjoar"},
+    {"base": "strew", "past": "strewed", "participle": "strewn", "meaning": "aspergir"},
+    {"base": "stride", "past": "strode", "participle": "stridden", "meaning": "caminhar / cavalgar"},
+    {"base": "strike", "past": "struck", "participle": "struck", "meaning": "bater / golpear"},
+    {"base": "string", "past": "strung", "participle": "strung", "meaning": "amarrar / pendurar"},
+    {"base": "strive", "past": "strove", "participle": "striven", "meaning": "aspirar / tentar / esforçar-se"},
+    {"base": "swear", "past": "swore", "participle": "sworn", "meaning": "jurar"},
+    {"base": "sweat", "past": "sweat", "participle": "sweat", "meaning": "suar"},
+    {"base": "sweep", "past": "swept", "participle": "swept", "meaning": "varrer"},
+    {"base": "swell", "past": "swelled", "participle": "swollen", "meaning": "inchar"},
+    {"base": "swim","past": "swam", "participle": "swum", "meaning": "nadar"},
+    {"base": "swing", "past": "swung", "participle": "swung", "meaning": "balançar"},
+    {"base": "take", "past": "took", "participle": "taken", "meaning": "tomar / levar / pegar"},
+    {"base": "teach", "past": "taught", "participle": "taught", "meaning": "ensinar"},
+    {"base": "tear", "past": "tore", "participle": "torn", "meaning": "chorar / lacrimejar"},
+    {"base": "tell", "past": "told", "participle": "told", "meaning": "dizer / contar"},
+    {"base": "think", "past": "thought", "participle": "thought", "meaning": "pensar"},
+    {"base": "thrive", "past": "throve", "participle": "thriven", "meaning": "ter sucesso"},
+    {"base": "throw", "past": "threw", "participle": "thrown", "meaning": "lançar / atirar"},
+    {"base": "thrust", "past": "thrust", "participle": "thrust", "meaning": "empurrar"},
+    {"base": "tread", "past": "trod", "participle": "trodden", "meaning": "pisar"},
+    {"base": "understand", "past": "understood", "participle": "understood", "meaning": "entender / compreender"},
+    {"base": "wake", "past": "woke", "participle": "woken", "meaning": "acordar"},
+    {"base": "wear", "past": "wore", "participle": "worn", "meaning": "vestir"},
+    {"base": "weave", "past": "wove", "participle": "woven", "meaning": "tecer / trançar"},
+    {"base": "weep", "past": "wept", "participle": "wept", "meaning": "chorar"},
+    {"base": "wet", "past": "wet", "participle": "wet", "meaning": "molhar / umdecer"},
+    {"base": "win", "past": "won", "participle": "won", "meaning": "ganhar"},
+    {"base": "wind", "past": "wound", "participle": "wound", "meaning": "girar / enrolar"},
+    {"base": "wring", "past": "wrung", "participle": "wrung", "meaning": "torcer"},
+  ];
+  void _nextVerb() {
+    setState(() {
+      _showDetails = false;
+      _index = (_index + 1) % _verbs.length;
+    });
+  }
+  void _toggleDetails() {
+    setState(() {
+      _showDetails = !_showDetails;
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    final currentVerb = _verbs[_index];
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Irregular Verbs Study'),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Card(
+          margin: const EdgeInsets.all(20),
+          elevation: 5,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  currentVerb["base"]!,
+                  style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 20),
+                if (_showDetails) ...[
+                  Text("Past: ${currentVerb["past"]!}", style: const TextStyle(fontSize: 24)),
+                  Text("Participle: ${currentVerb["participle"]!}", style: const TextStyle(fontSize: 24)),
+                  Text("Meaning: ${currentVerb["meaning"]!}", style: const TextStyle(fontSize: 20, color: Colors.grey)),
+                ],
+                const SizedBox(height: 30),
+                ElevatedButton(
+                  onPressed: _toggleDetails,
+                  child: Text(_showDetails ? 'Esconder detalhes' : 'Mostrar detalhes'),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton(
+                  onPressed: _nextVerb,
+                  child: const Text('Próximo verbo'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
